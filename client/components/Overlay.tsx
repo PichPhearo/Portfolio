@@ -230,18 +230,18 @@ function HardSkillCard({ skill, index }: { skill: HardSkill; index: number }) {
     <motion.div
       ref={cardRef}
       className="relative overflow-hidden rounded-2xl bg-white/5 border border-cyan-400/40 p-5"
-      whileHover={{
-        scale: 1.02,
-        translateY: -4,
-      }}
+      initial={{ opacity: 0, y: 30 }}
       animate={{
-        y: [0, -4, 0],
+        opacity: isInView ? 1 : 0,
+        y: isInView ? 0 : 30,
       }}
       transition={{
-        repeat: Infinity,
-        repeatType: "reverse",
-        duration: 5 + index * 0.4,
-        ease: "easeInOut",
+        opacity: { duration: 0.4, delay: index * 0.08 },
+        y: { duration: 0.4, delay: index * 0.08 },
+      }}
+      whileHover={{
+        scale: 1.02,
+        y: -4,
       }}
     >
       <div className="pointer-events-none absolute -inset-12 opacity-40">
@@ -1082,160 +1082,500 @@ export default function Overlay({ started, onStart }: OverlayProps) {
         </div>
       </section>
 
-      {/* SECTION 5: CONTACT — Futuristic Control Panel */}
+      {/* SECTION 5: CONTACT — Alien Technology Communication Terminal */}
       <section
         id="contact-section"
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-8 md:px-24 py-24"
+        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-8 md:px-24 py-24 overflow-hidden"
       >
         {started && (
           <>
-            {/* Heading - OUTSIDE the box */}
-            <div className="relative z-10 text-center space-y-3 mb-12">
-              <p className="text-xs font-semibold tracking-[0.35em] text-cyan-400 uppercase">
-                Get In Touch
-              </p>
-              <h2 className="text-3xl md:text-4xl font-black text-white tracking-tighter">
-                CONTACT ME
-              </h2>
-              <p className="text-sm text-gray-400 max-w-md mx-auto">
-                Have a project in mind or just want to say hi? Drop me a
-                message!
-              </p>
+            {/* === BACKGROUND PARTICLE FIELD === */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              {/* Floating particles */}
+              {Array.from({ length: 30 }).map((_, i) => (
+                <motion.div
+                  key={`particle-${i}`}
+                  className="absolute rounded-full"
+                  style={{
+                    width: Math.random() * 3 + 1,
+                    height: Math.random() * 3 + 1,
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                    background:
+                      i % 3 === 0
+                        ? "#22d3ee"
+                        : i % 3 === 1
+                          ? "#a855f7"
+                          : "#3b82f6",
+                    boxShadow: `0 0 ${Math.random() * 8 + 4}px ${i % 3 === 0 ? "rgba(34,211,238,0.6)" : i % 3 === 1 ? "rgba(168,85,247,0.6)" : "rgba(59,130,246,0.6)"}`,
+                  }}
+                  animate={{
+                    y: [0, -(Math.random() * 60 + 20), 0],
+                    x: [0, Math.random() * 30 - 15, 0],
+                    opacity: [0.2, 0.8, 0.2],
+                  }}
+                  transition={{
+                    duration: Math.random() * 6 + 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: Math.random() * 3,
+                  }}
+                />
+              ))}
+
+              {/* Volumetric light rays */}
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.06)_0%,transparent_70%)] pointer-events-none" />
+              <div className="absolute bottom-0 left-1/4 w-[500px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(168,85,247,0.04)_0%,transparent_70%)] pointer-events-none" />
+              <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
             </div>
 
-            {/* Form - INSIDE the box */}
+            {/* === ALIEN SYMBOLS BACKGROUND LAYER === */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.04]">
+              <div
+                className="alien-symbols-grid absolute inset-0 font-mono text-cyan-400 text-xs leading-6 select-none"
+                style={{ writingMode: "vertical-lr" }}
+              >
+                {Array.from({ length: 12 }).map((_, col) => (
+                  <motion.div
+                    key={`sym-col-${col}`}
+                    className="inline-block mx-4"
+                    animate={{ y: [-100, 100] }}
+                    transition={{
+                      duration: 20 + col * 2,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    {"⟐⟡⟢⟣⟤⟥⬡⬢⬣⎔⏣⏥⌬⌭⌮⍟⎈⏚⏛⟐⟡⟢⟣⟤⟥⬡⬢⬣⎔⏣".split("").map((s, i) => (
+                      <span key={i} className="block">
+                        {s}
+                      </span>
+                    ))}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* === ENERGY LINES (SVG) === */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none z-0"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="energyGrad1"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(34,211,238,0)" />
+                  <stop offset="50%" stopColor="rgba(34,211,238,0.3)" />
+                  <stop offset="100%" stopColor="rgba(168,85,247,0)" />
+                </linearGradient>
+                <linearGradient
+                  id="energyGrad2"
+                  x1="100%"
+                  y1="0%"
+                  x2="0%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="rgba(168,85,247,0)" />
+                  <stop offset="50%" stopColor="rgba(59,130,246,0.25)" />
+                  <stop offset="100%" stopColor="rgba(34,211,238,0)" />
+                </linearGradient>
+              </defs>
+              {/* Diagonal energy lines */}
+              <motion.line
+                x1="5%"
+                y1="15%"
+                x2="35%"
+                y2="40%"
+                stroke="url(#energyGrad1)"
+                strokeWidth="1"
+                className="energy-line-1"
+              />
+              <motion.line
+                x1="95%"
+                y1="20%"
+                x2="65%"
+                y2="45%"
+                stroke="url(#energyGrad2)"
+                strokeWidth="1"
+                className="energy-line-2"
+              />
+              <motion.line
+                x1="10%"
+                y1="85%"
+                x2="40%"
+                y2="60%"
+                stroke="url(#energyGrad2)"
+                strokeWidth="1"
+                className="energy-line-1"
+              />
+              <motion.line
+                x1="90%"
+                y1="80%"
+                x2="60%"
+                y2="55%"
+                stroke="url(#energyGrad1)"
+                strokeWidth="1"
+                className="energy-line-2"
+              />
+              {/* Horizontal energy flow */}
+              <motion.line
+                x1="0%"
+                y1="50%"
+                x2="25%"
+                y2="50%"
+                stroke="url(#energyGrad1)"
+                strokeWidth="0.5"
+                className="energy-line-3"
+              />
+              <motion.line
+                x1="75%"
+                y1="50%"
+                x2="100%"
+                y2="50%"
+                stroke="url(#energyGrad2)"
+                strokeWidth="0.5"
+                className="energy-line-3"
+              />
+            </svg>
+
+            {/* === TERMINAL HEADER === */}
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: -30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8 }}
-              className="w-full max-w-3xl pointer-events-auto"
+              className="relative z-10 text-center space-y-4 mb-14"
             >
-              {/* Outer neon border wrapper */}
-              <div className="relative p-[2px] rounded-3xl bg-gradient-to-br from-cyan-500/40 via-blue-500/30 to-purple-500/40 shadow-[0_0_80px_rgba(34,211,238,0.15)]">
-                <div className="relative rounded-[22px] bg-black/70 backdrop-blur-2xl border border-white/5 overflow-hidden">
-                  {/* Decorative glow blobs */}
-                  <div className="absolute -top-32 -left-32 w-64 h-64 bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none" />
-                  <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-purple-500/10 blur-[100px] rounded-full pointer-events-none" />
+              {/* Status beacon */}
+              <div className="flex items-center justify-center gap-3 mb-2">
+                <div className="h-px w-12 bg-gradient-to-r from-transparent to-cyan-400/60" />
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+                </span>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.4em] text-cyan-400/80">
+                  Signal Active • Channel Open
+                </span>
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
+                </span>
+                <div className="h-px w-12 bg-gradient-to-l from-transparent to-purple-400/60" />
+              </div>
 
+              <h2 className="text-3xl md:text-5xl font-black tracking-tighter">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 drop-shadow-[0_0_30px_rgba(34,211,238,0.5)]">
+                  COMMUNICATION TERMINAL
+                </span>
+              </h2>
+              <p className="text-sm text-gray-400 max-w-lg mx-auto font-mono">
+                &gt; Establishing secure channel... Ready to receive
+                transmissions.
+              </p>
+            </motion.div>
+
+            {/* === MAIN HOLOGRAPHIC PANEL === */}
+            <motion.div
+              initial={{ opacity: 0, y: 50, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="w-full max-w-3xl pointer-events-auto relative z-10"
+            >
+              {/* Corner brackets - alien tech frame */}
+              <div className="absolute -top-3 -left-3 w-8 h-8 border-t-2 border-l-2 border-cyan-400/70 rounded-tl-lg shadow-[0_0_15px_rgba(34,211,238,0.3)]" />
+              <div className="absolute -top-3 -right-3 w-8 h-8 border-t-2 border-r-2 border-purple-400/70 rounded-tr-lg shadow-[0_0_15px_rgba(168,85,247,0.3)]" />
+              <div className="absolute -bottom-3 -left-3 w-8 h-8 border-b-2 border-l-2 border-purple-400/70 rounded-bl-lg shadow-[0_0_15px_rgba(168,85,247,0.3)]" />
+              <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-2 border-r-2 border-cyan-400/70 rounded-br-lg shadow-[0_0_15px_rgba(34,211,238,0.3)]" />
+
+              {/* Outer holographic border */}
+              <div className="relative p-[1.5px] rounded-2xl overflow-hidden">
+                {/* Animated rotating border gradient */}
+                <div className="absolute inset-0 rounded-2xl alien-border-spin" />
+
+                {/* Glass panel */}
+                <div className="relative rounded-2xl bg-slate-950/60 backdrop-blur-2xl border border-white/[0.06] overflow-hidden">
+                  {/* Holographic scan line */}
+                  <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                    <motion.div
+                      className="absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+                      animate={{ top: ["0%", "100%"] }}
+                      transition={{
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                    />
+                  </div>
+
+                  {/* Subtle grid overlay */}
+                  <div
+                    className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(rgba(34,211,238,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.4) 1px, transparent 1px)",
+                      backgroundSize: "40px 40px",
+                    }}
+                  />
+
+                  {/* Volumetric glow blobs */}
+                  <div className="absolute -top-40 -left-40 w-80 h-80 bg-cyan-500/[0.07] blur-[120px] rounded-full pointer-events-none" />
+                  <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-500/[0.07] blur-[120px] rounded-full pointer-events-none" />
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-blue-500/[0.04] blur-[100px] rounded-full pointer-events-none" />
+
+                  {/* Panel header bar */}
+                  <div className="flex items-center justify-between px-6 py-3 border-b border-cyan-400/10 bg-cyan-950/20">
+                    <div className="flex items-center gap-3">
+                      <div className="flex gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] animate-pulse" />
+                        <span className="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+                        <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.8)]" />
+                      </div>
+                      <span className="text-[9px] font-mono uppercase tracking-[0.3em] text-cyan-400/60">
+                        ⟐ xeno_comm_v4.2
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[9px] font-mono text-purple-400/50 tracking-wider">
+                        ⏣ ENCRYPTED
+                      </span>
+                      <span className="text-[9px] font-mono text-cyan-400/50">
+                        ◈ ACTIVE
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Form content */}
                   <div className="relative p-8 md:p-12 space-y-8">
-                    {/* Contact Form */}
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        // placeholder — wire up to your backend / email service
                         alert("Transmission sent! 🚀");
                       }}
-                      className="relative z-10 space-y-5"
+                      className="relative z-10 space-y-6"
                     >
-                      {/* Name */}
+                      {/* Name field */}
                       <div className="relative group">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-cyan-400/60 group-focus-within:text-cyan-300 transition-colors" />
-                        <input
-                          type="text"
-                          placeholder="Your Name"
-                          required
-                          className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.03] border border-cyan-400/20 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400/60 focus:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all"
+                        <label className="block text-[10px] font-mono uppercase tracking-[0.3em] text-cyan-400/70 mb-2">
+                          ⟡ Identifier
+                        </label>
+                        <div className="relative">
+                          <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-cyan-400/40 group-focus-within:text-cyan-300 group-focus-within:drop-shadow-[0_0_8px_rgba(34,211,238,0.6)] transition-all duration-300" />
+                          <input
+                            type="text"
+                            placeholder="Enter your name..."
+                            required
+                            className="w-full pl-12 pr-4 py-4 rounded-xl bg-cyan-950/20 border border-cyan-400/15 text-sm text-white placeholder-gray-600 font-mono outline-none focus:border-cyan-400/50 focus:bg-cyan-950/30 focus:shadow-[0_0_30px_rgba(34,211,238,0.1),inset_0_0_30px_rgba(34,211,238,0.05)] transition-all duration-300"
+                          />
+                          <div className="absolute right-4 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-cyan-400/30 group-focus-within:bg-cyan-400 group-focus-within:shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all" />
+                        </div>
+                        {/* Energy connector line */}
+                        <motion.div
+                          className="absolute -left-6 top-1/2 w-4 h-px bg-gradient-to-r from-cyan-400/40 to-transparent hidden md:block"
+                          animate={{ opacity: [0.3, 0.8, 0.3] }}
+                          transition={{ duration: 2, repeat: Infinity }}
                         />
                       </div>
 
-                      {/* Email */}
+                      {/* Email field */}
                       <div className="relative group">
-                        <AtSign className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-cyan-400/60 group-focus-within:text-cyan-300 transition-colors" />
-                        <input
-                          type="email"
-                          placeholder="Your Email"
-                          required
-                          className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.03] border border-cyan-400/20 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400/60 focus:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all"
+                        <label className="block text-[10px] font-mono uppercase tracking-[0.3em] text-purple-400/70 mb-2">
+                          ⟢ Signal Frequency
+                        </label>
+                        <div className="relative">
+                          <AtSign className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-purple-400/40 group-focus-within:text-purple-300 group-focus-within:drop-shadow-[0_0_8px_rgba(168,85,247,0.6)] transition-all duration-300" />
+                          <input
+                            type="email"
+                            placeholder="Your email..."
+                            required
+                            className="w-full pl-12 pr-4 py-4 rounded-xl bg-purple-950/15 border border-purple-400/15 text-sm text-white placeholder-gray-600 font-mono outline-none focus:border-purple-400/50 focus:bg-purple-950/25 focus:shadow-[0_0_30px_rgba(168,85,247,0.1),inset_0_0_30px_rgba(168,85,247,0.05)] transition-all duration-300"
+                          />
+                          <div className="absolute right-4 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-purple-400/30 group-focus-within:bg-purple-400 group-focus-within:shadow-[0_0_8px_rgba(168,85,247,0.8)] transition-all" />
+                        </div>
+                        <motion.div
+                          className="absolute -right-6 top-1/2 w-4 h-px bg-gradient-to-l from-purple-400/40 to-transparent hidden md:block"
+                          animate={{ opacity: [0.3, 0.8, 0.3] }}
+                          transition={{ duration: 2.5, repeat: Infinity }}
                         />
                       </div>
 
-                      {/* Message */}
+                      {/* Message field */}
                       <div className="relative group">
-                        <MessageSquare className="absolute left-4 top-4 h-4 w-4 text-cyan-400/60 group-focus-within:text-cyan-300 transition-colors" />
-                        <textarea
-                          placeholder="Your Message"
-                          rows={5}
-                          required
-                          className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/[0.03] border border-cyan-400/20 text-sm text-white placeholder-gray-500 outline-none focus:border-cyan-400/60 focus:shadow-[0_0_20px_rgba(34,211,238,0.15)] transition-all resize-none"
+                        <label className="block text-[10px] font-mono uppercase tracking-[0.3em] text-blue-400/70 mb-2">
+                          ⬡ Transmission Data
+                        </label>
+                        <div className="relative">
+                          <MessageSquare className="absolute left-4 top-4 h-4 w-4 text-blue-400/40 group-focus-within:text-blue-300 group-focus-within:drop-shadow-[0_0_8px_rgba(59,130,246,0.6)] transition-all duration-300" />
+                          <textarea
+                            placeholder="Compose your message..."
+                            rows={5}
+                            required
+                            className="w-full pl-12 pr-4 py-4 rounded-xl bg-blue-950/15 border border-blue-400/15 text-sm text-white placeholder-gray-600 font-mono outline-none focus:border-blue-400/50 focus:bg-blue-950/25 focus:shadow-[0_0_30px_rgba(59,130,246,0.1),inset_0_0_30px_rgba(59,130,246,0.05)] transition-all duration-300 resize-none"
+                          />
+                          <div className="absolute right-4 top-4 h-1.5 w-1.5 rounded-full bg-blue-400/30 group-focus-within:bg-blue-400 group-focus-within:shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-all" />
+                        </div>
+                        <motion.div
+                          className="absolute -left-6 top-1/3 w-4 h-px bg-gradient-to-r from-blue-400/40 to-transparent hidden md:block"
+                          animate={{ opacity: [0.3, 0.8, 0.3] }}
+                          transition={{ duration: 3, repeat: Infinity }}
                         />
                       </div>
 
-                      {/* Submit */}
-                      <button
+                      {/* Submit button */}
+                      <motion.button
                         type="submit"
-                        className="group relative w-full py-4 rounded-xl font-bold text-sm uppercase tracking-[0.2em] text-white overflow-hidden transition-all active:scale-[0.98]"
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="group/btn relative w-full py-4 rounded-xl font-bold text-sm uppercase tracking-[0.25em] text-white overflow-hidden cursor-pointer"
                       >
-                        {/* Glow background */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/80 via-blue-500/80 to-purple-500/80 opacity-90 group-hover:opacity-100 transition-opacity" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 opacity-0 group-hover:opacity-30 blur-xl transition-opacity" />
-                        <span className="relative z-10 flex items-center justify-center gap-2">
-                          <Send className="h-4 w-4" />
-                          Send Transmission
+                        {/* Base gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-600/60 via-blue-600/60 to-purple-600/60 transition-all duration-500" />
+                        {/* Hover glow layer */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 opacity-0 group-hover/btn:opacity-40 transition-opacity duration-500" />
+                        {/* Outer glow on hover */}
+                        <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 opacity-0 group-hover/btn:opacity-20 blur-xl transition-opacity duration-500" />
+                        {/* Scan line effect on hover */}
+                        <div className="absolute inset-0 overflow-hidden">
+                          <motion.div
+                            className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover/btn:opacity-100"
+                            animate={{ top: ["-10%", "110%"] }}
+                            transition={{
+                              duration: 1.5,
+                              repeat: Infinity,
+                              ease: "linear",
+                            }}
+                          />
+                        </div>
+                        {/* Border glow */}
+                        <div className="absolute inset-0 rounded-xl border border-cyan-400/30 group-hover/btn:border-cyan-400/60 group-hover/btn:shadow-[0_0_40px_rgba(34,211,238,0.2)] transition-all duration-500" />
+                        <span className="relative z-10 flex items-center justify-center gap-3 font-mono">
+                          <Send className="h-4 w-4 group-hover/btn:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all" />
+                          Initiate Transmission
                         </span>
-                      </button>
+                      </motion.button>
                     </form>
+
+                    {/* Status bar at bottom of form */}
+                    <div className="flex items-center justify-between text-[9px] font-mono text-gray-600 border-t border-white/[0.04] pt-4">
+                      <span>⎔ Latency: 0.003ms</span>
+                      <span className="text-cyan-400/40">
+                        ⟐ Protocol: Quantum-Encrypted ⟐
+                      </span>
+                      <span>⏚ Buffer: Ready</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </motion.div>
 
-            {/* Footer - OUTSIDE the box */}
+            {/* === SOCIAL LINKS — Floating Holographic Nodes === */}
             <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="mt-12 text-center space-y-6"
+              transition={{ delay: 0.4, duration: 0.7 }}
+              className="relative z-10 mt-16 text-center space-y-8 pointer-events-auto"
             >
-              {/* Divider */}
-              <div className="relative z-10 flex items-center gap-4">
+              {/* Divider with alien symbols */}
+              <div className="flex items-center gap-4">
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent" />
-                <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.3em] text-gray-500">
-                  or connect via
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.4em] text-gray-500 flex items-center gap-2">
+                  <span className="text-cyan-400/40">⟢</span>
+                  Alternate Channels
+                  <span className="text-purple-400/40">⟣</span>
                 </span>
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent" />
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-purple-400/20 to-transparent" />
               </div>
 
-              {/* Social Links */}
-              <div className="relative z-10 flex items-center justify-center gap-4">
-                <a
+              {/* Social icons grid */}
+              <div className="flex items-center justify-center gap-5">
+                {/* GitHub */}
+                <motion.a
                   href="https://github.com/your-username"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] transition-all"
+                  whileHover={{ scale: 1.1, y: -4 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="group relative"
                 >
-                  <Github className="h-5 w-5 text-gray-400 group-hover:text-cyan-300 transition-colors" />
-                  <span className="text-xs font-semibold text-gray-400 group-hover:text-white transition-colors">
-                    GitHub
-                  </span>
-                </a>
-                <a
+                  <div className="absolute inset-0 bg-cyan-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
+                    <Github className="h-6 w-6 text-gray-500 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] transition-all duration-300" />
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
+                      GitHub
+                    </span>
+                  </div>
+                </motion.a>
+
+                {/* LinkedIn */}
+                <motion.a
                   href="https://linkedin.com/in/your-username"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-blue-400/40 hover:shadow-[0_0_20px_rgba(96,165,250,0.1)] transition-all"
+                  whileHover={{ scale: 1.1, y: -4 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="group relative"
                 >
-                  <Linkedin className="h-5 w-5 text-gray-400 group-hover:text-blue-400 transition-colors" />
-                  <span className="text-xs font-semibold text-gray-400 group-hover:text-white transition-colors">
-                    LinkedIn
-                  </span>
-                </a>
-                <a
+                  <div className="absolute inset-0 bg-blue-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-blue-400/15 backdrop-blur-xl hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300">
+                    <Linkedin className="h-6 w-6 text-gray-500 group-hover:text-blue-400 group-hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all duration-300" />
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-blue-400 transition-colors">
+                      LinkedIn
+                    </span>
+                  </div>
+                </motion.a>
+
+                {/* Twitter/X */}
+                <motion.a
+                  href="https://twitter.com/your-username"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.1, y: -4 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="group relative"
+                >
+                  <div className="absolute inset-0 bg-purple-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-purple-400/15 backdrop-blur-xl hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] transition-all duration-300">
+                    <Twitter className="h-6 w-6 text-gray-500 group-hover:text-purple-400 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.6)] transition-all duration-300" />
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-purple-400 transition-colors">
+                      Twitter
+                    </span>
+                  </div>
+                </motion.a>
+
+                {/* Email */}
+                <motion.a
                   href="mailto:your@email.com"
-                  className="group flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-purple-400/40 hover:shadow-[0_0_20px_rgba(192,132,252,0.1)] transition-all"
+                  whileHover={{ scale: 1.1, y: -4 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="group relative"
                 >
-                  <Mail className="h-5 w-5 text-gray-400 group-hover:text-purple-400 transition-colors" />
-                  <span className="text-xs font-semibold text-gray-400 group-hover:text-white transition-colors">
-                    Email
-                  </span>
-                </a>
+                  <div className="absolute inset-0 bg-cyan-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
+                    <Mail className="h-6 w-6 text-gray-500 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] transition-all duration-300" />
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
+                      Email
+                    </span>
+                  </div>
+                </motion.a>
               </div>
 
-              {/* Copyright */}
-              <p className="text-[10px] text-gray-600 tracking-wider">
-                © 2025 Pich Phearo. Built with React & Three.js
-              </p>
+              {/* Copyright with alien aesthetic */}
+              <div className="space-y-2 pt-4">
+                <div className="flex items-center justify-center gap-2 text-[9px] font-mono text-gray-700">
+                  <span className="text-cyan-400/30">⟐</span>
+                  <span>System ID: PHEARO-2025</span>
+                  <span className="text-purple-400/30">⟐</span>
+                </div>
+                <p className="text-[10px] text-gray-600 tracking-wider font-mono">
+                  © 2025 Pich Phearo • Built with React & Three.js
+                </p>
+              </div>
             </motion.div>
           </>
         )}

@@ -13,6 +13,7 @@ import {
 import * as THREE from "three";
 import { FloatingLogo } from "./FloatingLogo";
 import { Character } from "./Character";
+import { OrbitalAnimation } from "./OrbitalAnimation";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Planet, OrbitLine } from "./SpaceElements";
 
@@ -157,6 +158,23 @@ export function Experience({ started }: ExperienceProps) {
         saturation={0}
         fade
         speed={1}
+      />
+
+      {/* Orbital Animation - Central spiral with 6 nodes */}
+      <OrbitalAnimation
+        position={[0, 0, -3]}
+        nodeColors={[
+          "#61DAFB", // React - cyan
+          "#F7DF1E", // JS - yellow
+          "#E34F26", // HTML - orange
+          "#1572B6", // CSS - blue
+          "#777BB4", // PHP - purple
+          "#FF2D20", // Laravel - red
+        ]}
+        nodeSize={0.12}
+        centralColor="#8b5cf6"
+        // startDelay: bloom (2.3s) syncs with text completion (1.5s delay + 0.8s duration = 2.3s)
+        startDelay={0}
       />
 
       {/* Welcome Home Logos Group */}

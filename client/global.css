@@ -98,3 +98,77 @@
     white-space: pre;
   }
 }
+
+/* === Alien Technology Contact Section Animations === */
+
+/* Rotating border gradient for holographic panel */
+.alien-border-spin {
+  background: conic-gradient(
+    from var(--alien-border-angle, 0deg),
+    rgba(34, 211, 238, 0.4),
+    rgba(59, 130, 246, 0.2),
+    rgba(168, 85, 247, 0.4),
+    rgba(59, 130, 246, 0.2),
+    rgba(34, 211, 238, 0.4)
+  );
+  animation: alienBorderRotate 6s linear infinite;
+}
+
+@keyframes alienBorderRotate {
+  to {
+    --alien-border-angle: 360deg;
+  }
+}
+
+@property --alien-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Energy lines pulse animation */
+.energy-line-1 {
+  animation: energyPulse1 3s ease-in-out infinite;
+}
+
+.energy-line-2 {
+  animation: energyPulse2 4s ease-in-out infinite;
+}
+
+.energy-line-3 {
+  animation: energyPulse3 2.5s ease-in-out infinite;
+}
+
+@keyframes energyPulse1 {
+  0%,
+  100% {
+    opacity: 0.1;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    opacity: 0.6;
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes energyPulse2 {
+  0%,
+  100% {
+    opacity: 0.05;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    opacity: 0.5;
+    stroke-dashoffset: -15;
+  }
+}
+
+@keyframes energyPulse3 {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
