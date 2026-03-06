@@ -3,12 +3,8 @@ import { Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-// Cubic Bezier easing function
-const cubicBezier = (t: number, p1: number, p2: number): number => {
-  // Approximating cubic bezier with simpler formula
-  // Using ease-out: starts fast, slows down at end
-  const c1 = 1 - p1;
-  const c2 = 1 - p2;
+// Ease-out cubic easing function
+const easeOutCubic = (t: number): number => {
   return 1 - Math.pow(1 - t, 3);
 };
 
@@ -55,12 +51,11 @@ export function OrbitalAnimation({
   const centralRef = useRef<THREE.Mesh>(null);
 
   const [phase, setPhase] = useState<AnimationPhase>("merging");
-  const [animationProgress, setAnimationProgress] = useState(0);
 
-  // Animation timing (in seconds) - faster bloom
-  const mergeDuration = 0.8;
-  const mergedPauseDuration = 0.4;
-  const bloomDuration = 0.8;
+  // Animation timing (in seconds) - medium speed
+  const mergeDuration = 1.2;
+  const mergedPauseDuration = 0.6;
+  const bloomDuration = 1.2;
   const orbitSpeed = 0.5;
 
   // Initial radial positions (6 nodes in a circle)
@@ -86,9 +81,7 @@ export function OrbitalAnimation({
 
   // Start animation on mount
   useEffect(() => {
-    // Start with waiting phase (will transition to merging after delay)
     setPhase("waiting");
-    setAnimationProgress(0);
     animState.current = {
       phase: "waiting",
       progress: 0,
@@ -130,10 +123,6 @@ export function OrbitalAnimation({
           anim.mergedTime = 0;
           setPhase("merged");
         }
-
-        // Apply easing
-        const easedProgress = cubicBezier(anim.progress, 0.33, 0);
-        setAnimationProgress(easedProgress);
         break;
       }
 
@@ -156,10 +145,6 @@ export function OrbitalAnimation({
           anim.phase = "orbiting";
           setPhase("orbiting");
         }
-
-        // Apply easing (reverse - starts slow, speeds up)
-        const easedProgress = cubicBezier(anim.progress, 0.33, 0);
-        setAnimationProgress(easedProgress);
         break;
       }
 
@@ -177,7 +162,7 @@ export function OrbitalAnimation({
 
       if (anim.phase === "waiting" || anim.phase === "merging") {
         // Spiral inward toward center
-        const progress = cubicBezier(anim.progress, 0.33, 0);
+        const progress = easeOutCubic(anim.progress);
         const currentRadius = initialRadius * (1 - progress);
 
         // Add spiral effect
@@ -199,7 +184,7 @@ export function OrbitalAnimation({
         node.scale.setScalar(0.05);
       } else if (anim.phase === "blooming") {
         // Expand outward from center
-        const progress = cubicBezier(anim.progress, 0.33, 0);
+        const progress = easeOutCubic(anim.progress);
         const currentRadius = initialRadius * progress;
 
         // Spiral outward
@@ -230,7 +215,7 @@ export function OrbitalAnimation({
     if (centralRef.current) {
       if (anim.phase === "merging") {
         // Central circle grows as nodes approach
-        const progress = cubicBezier(anim.progress, 0.33, 0);
+        const progress = easeOutCubic(anim.progress);
         centralRef.current.scale.setScalar(0.2 + progress * 0.8);
         (centralRef.current.material as THREE.MeshStandardMaterial).opacity =
           progress;
@@ -240,7 +225,7 @@ export function OrbitalAnimation({
         (centralRef.current.material as THREE.MeshStandardMaterial).opacity = 1;
       } else if (anim.phase === "blooming") {
         // Central circle shrinks as nodes expand
-        const progress = cubicBezier(anim.progress, 0.33, 0);
+        const progress = easeOutCubic(anim.progress);
         centralRef.current.scale.setScalar(1 - progress * 0.8);
         (centralRef.current.material as THREE.MeshStandardMaterial).opacity =
           1 - progress;

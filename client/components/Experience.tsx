@@ -1,15 +1,6 @@
 import { useRef, useMemo, useState, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import {
-  Float,
-  Stars,
-  Text,
-  MeshDistortMaterial,
-  PerspectiveCamera,
-  Environment,
-  useCursor,
-  Center,
-} from "@react-three/drei";
+import { Stars, MeshDistortMaterial, Environment } from "@react-three/drei";
 import * as THREE from "three";
 import { FloatingLogo } from "./FloatingLogo";
 import { Character } from "./Character";
@@ -197,7 +188,7 @@ export function Experience({ started }: ExperienceProps) {
           aboutProgress * (1 - skillsReturnProgress),
         )}
         position-y={THREE.MathUtils.lerp(
-          THREE.MathUtils.lerp(isMobile ? -1 : -1.2, -1, scrollClamped),
+          THREE.MathUtils.lerp(isMobile ? -0.6 : -1.2, -1, scrollClamped),
           -1,
           aboutProgress,
         )}
@@ -205,7 +196,7 @@ export function Experience({ started }: ExperienceProps) {
         <Character
           position={[0, 0, 0]}
           started={started}
-          scale={isMobile ? 0.7 : 0.9}
+          scale={isMobile ? 0.6 : 0.9}
           hideGreeting={scrollOffset > 0.2}
         />
       </group>

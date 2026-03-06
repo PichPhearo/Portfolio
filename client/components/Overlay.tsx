@@ -6,11 +6,8 @@ import {
   Linkedin,
   Mail,
   Twitter,
-  Terminal,
-  Cpu,
   Download,
   Globe,
-  Rocket,
   Code2,
   GraduationCap,
   Sparkles,
@@ -19,6 +16,8 @@ import {
   User,
   AtSign,
   MessageSquare,
+  Menu,
+  X,
 } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -301,6 +300,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
   >("home");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentScreenshotIndex, setCurrentScreenshotIndex] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Typing animation when About section comes into view
   useEffect(() => {
@@ -373,47 +373,6 @@ export default function Overlay({ started, onStart }: OverlayProps) {
 
   return (
     <div className="relative w-screen font-inter text-white pointer-events-none z-10">
-      {/* <AnimatePresence>
-        {!started && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md pointer-events-auto z-[100]"
-          >
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-              className="text-center"
-            >
-              <div className="relative mb-8 inline-block">
-                <Cpu className="w-16 h-16 text-blue-500 mb-4 mx-auto animate-pulse" />
-                <div className="absolute inset-0 bg-blue-500/20 blur-3xl rounded-full" />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white mb-4">
-                DEVELOPER{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
-                  EXPERIENCE
-                </span>
-              </h1>
-              <p className="text-gray-400 max-w-md mx-auto mb-12 text-lg px-4">
-                Immersive 3D portfolio showcasing full-stack capabilities and
-                modern engineering.
-              </p>
-              <button
-                onClick={onStart}
-                className="group relative px-8 py-4 bg-white text-black font-bold rounded-full overflow-hidden transition-all hover:pr-12 active:scale-95"
-              >
-                <span className="relative z-10">ENTER THE EXPERIENCE</span>
-                <Rocket className="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all w-5 h-5" />
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence> */}
-
       {/* Persistent Navigation */}
       {started && (
         <motion.header
@@ -423,9 +382,6 @@ export default function Overlay({ started, onStart }: OverlayProps) {
           className="fixed top-0 left-0 right-0 p-8 flex justify-between items-center pointer-events-auto z-50"
         >
           <div className="flex items-center gap-2 group">
-            {/* <div className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20 group-hover:border-blue-500/50 transition-colors">
-              <Terminal className="w-6 h-6 text-blue-400" />
-            </div> */}
             <span className="text-xl font-bold tracking-tight text-white group-hover:text-blue-400 transition-colors mx-4">
               ZADO
             </span>
@@ -512,6 +468,17 @@ export default function Overlay({ started, onStart }: OverlayProps) {
           </nav>
 
           <div className="flex gap-4">
+            {/* Mobile hamburger */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition-all active:scale-90"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-gray-300" />
+              ) : (
+                <Menu className="w-5 h-5 text-gray-300" />
+              )}
+            </button>
             <button className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10 hover:bg-white/10 transition-all hover:border-blue-500/30 active:scale-90">
               <Github className="w-5 h-5 text-gray-300" />
             </button>
@@ -522,18 +489,55 @@ export default function Overlay({ started, onStart }: OverlayProps) {
         </motion.header>
       )}
 
+      {/* Mobile Navigation Menu */}
+      <AnimatePresence>
+        {started && mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="fixed top-24 left-4 right-4 md:hidden bg-black/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 pointer-events-auto z-50"
+          >
+            <nav className="flex flex-col gap-4">
+              {(
+                ["home", "about", "skills", "projects", "contact"] as const
+              ).map((section) => (
+                <button
+                  key={section}
+                  onClick={() => {
+                    const el = document.getElementById(`${section}-section`);
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`text-sm font-semibold tracking-widest uppercase text-left py-2 border-b border-white/5 transition-colors ${
+                    activeSection === section
+                      ? "text-blue-400"
+                      : "text-gray-400"
+                  }`}
+                >
+                  {section}
+                </button>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* SECTION 1: HOME LANDING */}
       <section
         id="home-section"
-        className="h-screen relative flex flex-col justify-end p-8 md:p-16"
+        className="h-screen relative flex flex-col p-8 md:p-16 md:justify-center overflow-hidden"
       >
+        {/* Dark gradient at bottom on mobile so text is readable over 3D scene */}
+        <div className="absolute bottom-0 left-0 right-0 h-[45%] bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none md:hidden z-0" />
         {started && (
           <>
             <motion.div
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 1.5, duration: 0.8 }}
-              className="max-w-xl pointer-events-auto mb-12"
+              className="max-w-xl pointer-events-auto mt-auto md:mt-0 mb-0 md:mb-12 relative z-10"
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full text-xs font-bold tracking-widest">
@@ -542,7 +546,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                 <div className="h-px w-12 bg-blue-500/50" />
               </div>
 
-              <h2 className="text-5xl md:text-8xl font-black text-white leading-none mb-6 tracking-tighter">
+              <h2 className="text-3xl md:text-8xl font-black text-white leading-none mb-4 md:mb-6 tracking-tighter">
                 PICH
                 <br />
                 <span className="text-sky-400 drop-shadow-[0_0_25px_rgba(56,189,248,0.9)]">
@@ -583,10 +587,10 @@ export default function Overlay({ started, onStart }: OverlayProps) {
       {/* SECTION 2: ABOUT ME */}
       <section
         id="about-section"
-        className="relative z-10 h-screen flex items-center px-8 md:px-24"
+        className="relative z-10 min-h-screen flex items-center px-8 md:px-24 py-20 md:py-0"
       >
         {started && (
-          <div className="w-full max-w-[1400px] grid md:grid-cols-[1fr_1.2fr_1fr] gap-6 items-center pointer-events-auto">
+          <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-[1fr_1.2fr_1fr] gap-8 md:gap-6 items-center pointer-events-auto">
             {/* Left: Hologram Portrait */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -595,7 +599,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
               transition={{ duration: 0.8 }}
               className="relative z-10 justify-self-center"
             >
-              <div className="relative w-64 md:w-72">
+              <div className="relative w-48 md:w-72">
                 {/* Corner brackets */}
                 <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-cyan-400 rounded-tl-sm" />
                 <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-cyan-400 rounded-tr-sm" />
@@ -930,7 +934,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                  className="grid grid-cols-2 lg:grid-cols-3 gap-4"
                 >
                   {hardSkills.map((skill, index) => (
                     <HardSkillCard key={skill.id} skill={skill} index={index} />
@@ -943,7 +947,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                  className="grid grid-cols-2 lg:grid-cols-3 gap-4"
                 >
                   {softSkills.map((skill) => (
                     <div

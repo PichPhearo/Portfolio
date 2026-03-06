@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Scene from "@/components/Scene";
 import Overlay from "@/components/Overlay";
 
@@ -12,7 +12,7 @@ export default function Index() {
   return (
     <main className="relative w-full bg-[#050505]">
       <Suspense fallback={null}>
-        <Scene started={started} onStart={startExperience} />
+        <Scene started={started} />
       </Suspense>
 
       <Overlay started={started} onStart={startExperience} />

@@ -4,10 +4,9 @@ import { Preload } from "@react-three/drei";
 
 interface SceneProps {
   started: boolean;
-  onStart: () => void;
 }
 
-export default function Scene({ started, onStart }: SceneProps) {
+export default function Scene({ started }: SceneProps) {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
       <Canvas

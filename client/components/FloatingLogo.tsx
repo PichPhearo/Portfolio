@@ -117,18 +117,6 @@ export function FloatingLogo({ name, color, position }: FloatingLogoProps) {
             </mesh>
           )}
         </mesh>
-
-        <Center position={[0, -0.5, 0]}>
-          <Text
-            fontSize={0.15}
-            color="#ffffff"
-            anchorX="center"
-            anchorY="middle"
-            font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
-          >
-            {name}
-          </Text>
-        </Center>
       </group>
     </Float>
   );
