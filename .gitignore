@@ -6,7 +6,6 @@ yarn-debug.log*
 
 # Dependencies and Builds
 node_modules
-dist
 dist-ssr
 .vite/
 .eslintcache
@@ -23,3 +22,7 @@ dist-ssr
 
 # Config
 .config/
+
+# Allow "dist" output for Vercel
+!dist
+!dist/spa
