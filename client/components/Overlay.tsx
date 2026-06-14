@@ -1,6 +1,16 @@
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import me from "../Images/me.png";
+import Portfolio_home from "../Images/Portfolio_home.jpg";
+import Portfolio_about from "../Images/Portfolio_about.jpg";
+import Portfolio_project from "../Images/Portfolio_project.jpg";
+import Badminton_admin from "../Images/Badminton_admin.jpg";
+import Badminton_home from "../Images/Badminton_home.jpg";
+import Badminton_shop from "../Images/Badminton_shop.jpg";
+import Pos_admin from "../Images/Pos_admin.jpg";
+import Pos_barista from "../Images/Pos_barista.jpg";
+import Pos_cashier from "../Images/Pos_cashier.jpg";
+
 import {
   Github,
   Linkedin,
@@ -59,46 +69,46 @@ const projects: Project[] = [
   {
     id: "ecommerce-ai",
     name: "E‑Commerce Platform",
-    techStack: "React • Laravel • MySQL • Stripe",
+    techStack: "React • Laravel • MySQL",
     description:
       "Full‑stack commerce experience with secure checkout and AI‑powered product recommendations.",
     githubUrl: "https://github.com/your-username/ecommerce-ai",
     liveUrl: "https://ecommerce-ai-demo.example.com",
-    thumbnail: "/images/dashboard.png",
+    thumbnail: Badminton_home,
     screenshots: [
-      { image: "/images/dashboard.png", title: "Dashboard view" },
-      { image: "/images/product.svg", title: "Product details" },
-      { image: "/images/checkout.svg", title: "Checkout flow" },
+      { image: Badminton_home, title: "Home page" },
+      { image: Badminton_shop, title: "Shopping page" },
+      { image: Badminton_admin, title: "Admin page" },
     ],
   },
   {
     id: "portfolio-3d",
     name: "Immersive 3D Portfolio",
-    techStack: "React • Three.js • Framer Motion",
+    techStack: "React • Three.js • Framer Motion • TailwindCSS",
     description:
       "Interactive 3D environment that presents skills and projects as floating holographic panels.",
     githubUrl: "https://github.com/your-username/3d-portfolio",
     liveUrl: "https://3d-portfolio-demo.example.com",
-    thumbnail: "/images/hero.svg",
+    thumbnail: Portfolio_home,
     screenshots: [
-      { image: "/images/hero.svg", title: "Hero scene" },
-      { image: "/images/projects.svg", title: "Projects gallery" },
-      { image: "/images/about.svg", title: "About section" },
+      { image: Portfolio_home, title: "Home page" },
+      { image: Portfolio_project, title: "Projects page" },
+      { image: Portfolio_about, title: "About page" },
     ],
   },
   {
-    id: "analytics-dashboard",
-    name: "Realtime Dashboards",
-    techStack: "React • Node.js • PostgreSQL",
+    id: "pos_system",
+    name: "Coffee Shop POS System",
+    techStack: "Laravel • Blade • MySQL",
     description:
-      "Realtime metrics dashboard with role‑based access control and exportable reports.",
+      "POS system for coffee shop to managing sales, inventory, and customer data.",
     githubUrl: "https://github.com/your-username/realtime-analytics",
     liveUrl: "https://analytics-demo.example.com",
-    thumbnail: "/images/overview.svg",
+    thumbnail: Pos_admin,
     screenshots: [
-      { image: "/images/overview.svg", title: "Overview metrics" },
-      { image: "/images/insights.svg", title: "User insights" },
-      { image: "/images/reports.svg", title: "Reports" },
+      { image: Pos_admin, title: "Admin page" },
+      { image: Pos_cashier, title: "Cashier page" },
+      { image: Pos_barista, title: "Barista page" },
     ],
   },
 ];
@@ -195,6 +205,20 @@ const softSkills: SoftSkill[] = [
     icon: "🚀",
     description:
       "Taking responsibility from idea to production, monitoring, and iterating on feedback.",
+  },
+  {
+    id: "adaptability",
+    name: "Adaptability",
+    icon: "🔄",
+    description:
+      "Thriving in dynamic environments, adjusting to new project scopes, workflows, and technologies easily.",
+  },
+  {
+    id: "willingness-to-learn",
+    name: "Willingness to Learn",
+    icon: "📚",
+    description:
+      "Continuously expanding knowledge, exploring new tools, and rapidly adopting modern frameworks.",
   },
 ];
 
@@ -362,12 +386,12 @@ export default function Overlay({ started, onStart }: OverlayProps) {
       id: string;
       key: "home" | "about" | "skills" | "projects" | "contact";
     }[] = [
-      { id: "home-section", key: "home" },
-      { id: "about-section", key: "about" },
-      { id: "skills-section", key: "skills" },
-      { id: "projects-section", key: "projects" },
-      { id: "contact-section", key: "contact" },
-    ];
+        { id: "home-section", key: "home" },
+        { id: "about-section", key: "about" },
+        { id: "skills-section", key: "skills" },
+        { id: "projects-section", key: "projects" },
+        { id: "contact-section", key: "contact" },
+      ];
 
     const handleScroll = () => {
       const viewportCenter = window.innerHeight / 2;
@@ -405,11 +429,21 @@ export default function Overlay({ started, onStart }: OverlayProps) {
           transition={{ delay: 1, duration: 0.8 }}
           className="fixed top-0 left-0 right-0 p-8 flex justify-between items-center pointer-events-auto z-50"
         >
-          <div className="flex items-center gap-2 group">
+          <button
+            onClick={() => {
+              const el = document.getElementById("home-section");
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth" });
+              } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="flex items-center gap-2 group cursor-pointer focus:outline-none"
+          >
             <span className="text-xl font-bold tracking-tight text-white group-hover:text-blue-400 transition-colors mx-4">
               ZADO
             </span>
-          </div>
+          </button>
 
           <nav className="hidden md:flex gap-8">
             <button
@@ -544,11 +578,10 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                     if (el) el.scrollIntoView({ behavior: "smooth" });
                     setMobileMenuOpen(false);
                   }}
-                  className={`text-sm font-semibold tracking-widest uppercase text-left py-2 border-b border-white/5 transition-colors ${
-                    activeSection === section
+                  className={`text-sm font-semibold tracking-widest uppercase text-left py-2 border-b border-white/5 transition-colors ${activeSection === section
                       ? "text-blue-400"
                       : "text-gray-400"
-                  }`}
+                    }`}
                 >
                   {section}
                 </button>
@@ -589,18 +622,19 @@ export default function Overlay({ started, onStart }: OverlayProps) {
               </h2>
 
               <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-sm">
-                Architecting digital worlds with React, Node.js, and immersive
+                Architecting digital worlds with React, Laravel, and immersive
                 3D technologies.
               </p>
 
-              <div className="flex flex-wrap gap-4 cursor-pointer">
-                <div
-                  onClick={() => window.open("/cv.pdf", "_blank")}
-                  className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300"
+              <div className="flex flex-wrap gap-4">
+                <a
+                  href="/cv.pdf"
+                  download="Krang_Pichphearo_CV.pdf"
+                  className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 hover:bg-white/10 hover:border-blue-500/30 transition-all active:scale-95 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-blue-400" />
                   <span>Download CV</span>
-                </div>
+                </a>
               </div>
             </motion.div>
 
@@ -881,11 +915,14 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                       </div>
                       <div className="flex flex-wrap gap-3 pt-4">
                         {[
+                          "HTML",
+                          "CSS",
+                          "JavaScript",
+                          "PHP",
+                          "MySQL",
                           "React",
                           "Laravel",
                           "Python",
-                          "Three.js",
-                          "AI Integration",
                         ].map((tech) => (
                           <span
                             key={tech}
@@ -938,21 +975,19 @@ export default function Overlay({ started, onStart }: OverlayProps) {
               >
                 <ToggleGroupItem
                   value="hard"
-                  className={`rounded-full px-6 py-2 text-sm font-medium transition-all ${
-                    skillType === "hard"
+                  className={`rounded-full px-6 py-2 text-sm font-medium transition-all ${skillType === "hard"
                       ? "bg-cyan-500/20 text-cyan-300 border border-cyan-400/50"
                       : "text-gray-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   Hard Skills
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="soft"
-                  className={`rounded-full px-6 py-2 text-sm font-medium transition-all ${
-                    skillType === "soft"
+                  className={`rounded-full px-6 py-2 text-sm font-medium transition-all ${skillType === "soft"
                       ? "bg-purple-500/20 text-purple-300 border border-purple-400/50"
                       : "text-gray-400 hover:text-white"
-                  }`}
+                    }`}
                 >
                   Soft Skills
                 </ToggleGroupItem>
@@ -1048,11 +1083,11 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                 whileHover={
                   started
                     ? {
-                        rotateX: -8,
-                        rotateY: 8,
-                        translateY: -6,
-                        scale: 1.02,
-                      }
+                      rotateX: -8,
+                      rotateY: 8,
+                      translateY: -6,
+                      scale: 1.02,
+                    }
                     : undefined
                 }
                 animate={{
@@ -1547,7 +1582,7 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                           <Send className="h-4 w-4 group-hover/btn:drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all" />
                           {contactStatus === "sending"
                             ? "Transmitting..."
-                            : "Initiate Transmission"}
+                            : "Send Message"}
                         </span>
                       </motion.button>
                       <div
@@ -1611,9 +1646,9 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   className="group relative"
                 >
                   <div className="absolute inset-0 bg-cyan-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
+                  <div className="relative flex flex-col items-center gap-1 md:gap-2 px-4 py-4 md:px-6 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
                     <Github className="h-6 w-6 text-gray-500 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] transition-all duration-300" />
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
+                    <span className="hidden md:block text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
                       GitHub
                     </span>
                   </div>
@@ -1629,9 +1664,9 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   className="group relative"
                 >
                   <div className="absolute inset-0 bg-blue-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-blue-400/15 backdrop-blur-xl hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300">
+                  <div className="relative flex flex-col items-center gap-1 md:gap-2 px-4 py-4 md:px-6 rounded-2xl bg-slate-950/60 border border-blue-400/15 backdrop-blur-xl hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition-all duration-300">
                     <Linkedin className="h-6 w-6 text-gray-500 group-hover:text-blue-400 group-hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.6)] transition-all duration-300" />
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-blue-400 transition-colors">
+                    <span className="hidden md:block text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-blue-400 transition-colors">
                       LinkedIn
                     </span>
                   </div>
@@ -1647,9 +1682,9 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   className="group relative"
                 >
                   <div className="absolute inset-0 bg-purple-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-purple-400/15 backdrop-blur-xl hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] transition-all duration-300">
+                  <div className="relative flex flex-col items-center gap-1 md:gap-2 px-4 py-4 md:px-6 rounded-2xl bg-slate-950/60 border border-purple-400/15 backdrop-blur-xl hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)] transition-all duration-300">
                     <Facebook className="h-6 w-6 text-gray-500 group-hover:text-purple-400 group-hover:drop-shadow-[0_0_10px_rgba(168,85,247,0.6)] transition-all duration-300" />
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-purple-400 transition-colors">
+                    <span className="hidden md:block text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-purple-400 transition-colors">
                       Facebook
                     </span>
                   </div>
@@ -1665,9 +1700,9 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   className="group relative"
                 >
                   <div className="absolute inset-0 bg-cyan-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative flex flex-col items-center gap-2 px-6 py-4 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
+                  <div className="relative flex flex-col items-center gap-1 md:gap-2 px-4 py-4 md:px-6 rounded-2xl bg-slate-950/60 border border-cyan-400/15 backdrop-blur-xl hover:border-cyan-400/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.15)] transition-all duration-300">
                     <Send className="h-6 w-6 text-gray-500 group-hover:text-cyan-300 group-hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] transition-all duration-300" />
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
+                    <span className="hidden md:block text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-gray-600 group-hover:text-cyan-300 transition-colors">
                       Telegram
                     </span>
                   </div>
@@ -1757,8 +1792,8 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                   </p>
                   <div className="relative rounded-2xl bg-gradient-to-br from-cyan-500/15 via-slate-900 to-indigo-500/20 border border-cyan-400/40 overflow-hidden">
                     <div className="relative h-52 md:h-64 flex flex-col items-center justify-center">
-                      <div className="absolute inset-x-8 inset-y-6 rounded-2xl bg-black/60 border border-white/10 shadow-[0_0_40px_rgba(15,23,42,0.8)] overflow-hidden flex flex-col">
-                        <div className="flex-1 flex items-center justify-center p-2">
+                      <div className="absolute inset-x-4 md:inset-x-8 inset-y-2 rounded-2xl bg-black/60 border border-white/10 shadow-[0_0_40px_rgba(15,23,42,0.8)] overflow-hidden flex flex-col">
+                        <div className="flex-1 flex items-center justify-center p-1">
                           <img
                             src={
                               selectedProject.screenshots[
@@ -1803,11 +1838,10 @@ export default function Overlay({ started, onStart }: OverlayProps) {
                           <button
                             key={i}
                             onClick={() => setCurrentScreenshotIndex(i)}
-                            className={`h-1.5 w-4 rounded-full transition-colors ${
-                              i === currentScreenshotIndex
+                            className={`h-1.5 w-4 rounded-full transition-colors ${i === currentScreenshotIndex
                                 ? "bg-cyan-400"
                                 : "bg-cyan-500/30 hover:bg-cyan-400/60"
-                            }`}
+                              }`}
                           />
                         ))}
                       </div>
