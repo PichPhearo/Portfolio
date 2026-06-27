@@ -72,7 +72,7 @@ const projects: Project[] = [
     techStack: "React • Laravel • MySQL",
     description:
       "Full‑stack commerce experience with secure checkout and AI‑powered product recommendations.",
-    githubUrl: "https://github.com/your-username/ecommerce-ai",
+    githubUrl: "https://github.com/PichPhearo/Aero-badminton-shop",
     liveUrl: "https://ecommerce-ai-demo.example.com",
     thumbnail: Badminton_home,
     screenshots: [
@@ -102,7 +102,7 @@ const projects: Project[] = [
     techStack: "Laravel • Blade • MySQL",
     description:
       "POS system for coffee shop to managing sales, inventory, and customer data.",
-    githubUrl: "https://github.com/your-username/realtime-analytics",
+    githubUrl: "https://github.com/PichPhearo/Coffee-pos-system",
     liveUrl: "https://analytics-demo.example.com",
     thumbnail: Pos_admin,
     screenshots: [
@@ -628,8 +628,8 @@ export default function Overlay({ started, onStart }: OverlayProps) {
 
               <div className="flex flex-wrap gap-4">
                 <a
-                  href="/cv.pdf"
-                  download="Krang_Pichphearo_CV.pdf"
+                  href="/Krang_Pichphearo_AI_Product_Builder_CV.pdf"
+                  download="Krang_Pichphearo_AI_Product_Builder_CV.pdf"
                   className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-sm text-gray-300 hover:bg-white/10 hover:border-blue-500/30 transition-all active:scale-95 cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-blue-400" />
