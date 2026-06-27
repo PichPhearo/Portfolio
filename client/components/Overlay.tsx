@@ -87,7 +87,7 @@ const projects: Project[] = [
     techStack: "React • Three.js • Framer Motion • TailwindCSS",
     description:
       "Interactive 3D environment that presents skills and projects as floating holographic panels.",
-    githubUrl: "https://github.com/your-username/3d-portfolio",
+    githubUrl: "https://github.com/PichPhearo/Portfolio",
     liveUrl: "https://3d-portfolio-demo.example.com",
     thumbnail: Portfolio_home,
     screenshots: [
