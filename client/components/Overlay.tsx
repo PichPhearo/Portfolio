@@ -151,6 +151,14 @@ const hardSkills: HardSkill[] = [
       "Modern ES features, async patterns, state management, and tooling.",
   },
   {
+    id: "typescript",
+    name: "TypeScript",
+    percentage: 85,
+    color: "#2269c5ff", // green-ish
+    logoSlug: "typescript",
+    description: "TypeScript help to prevent bugs in the application",
+  },
+  {
     id: "php",
     name: "PHP",
     percentage: 80,
@@ -174,6 +182,14 @@ const hardSkills: HardSkill[] = [
     color: "#22c55e", // green-ish
     logoSlug: "python",
     description: "AI integration, scripting, and data processing pipelines.",
+  },
+  {
+    id: "fastapi",
+    name: "FastAPI",
+    percentage: 70,
+    color: "#036c0fff", // green-ish
+    logoSlug: "fastapi",
+    description: "Built high-performance backend systems and RESTful APIs",
   },
 ];
 
