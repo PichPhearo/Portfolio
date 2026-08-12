@@ -10,6 +10,9 @@ import Badminton_shop from "../Images/Badminton_shop.jpg";
 import Pos_admin from "../Images/Pos_admin.jpg";
 import Pos_barista from "../Images/Pos_barista.jpg";
 import Pos_cashier from "../Images/Pos_cashier.jpg";
+import Tracer from "../Images/Tracer.jpg";
+import Tracer_dashboard from "../Images/Tracer_dashboard.jpg";
+import Tracer_users from "../Images/Tracer_users.jpg";
 
 import {
   Github,
@@ -109,6 +112,21 @@ const projects: Project[] = [
       { image: Pos_admin, title: "Admin page" },
       { image: Pos_cashier, title: "Cashier page" },
       { image: Pos_barista, title: "Barista page" },
+    ],
+  },
+  {
+    id: "issue_tracking_system",
+    name: "Issue Tracking System",
+    techStack: "React • Laravel • Postgresql",
+    description:
+      "Issue tracking system for Project Lead to assign task for Developer and Quality Assurance.",
+    githubUrl: "https://github.com/PichPhearo/IssueTrackingSystem",
+    liveUrl: "https://issue-tracking-system-alpha.vercel.app/",
+    thumbnail: Tracer,
+    screenshots: [
+      { image: Tracer, title: "Issue Section" },
+      { image: Tracer_dashboard, title: "Dashboard Section" },
+      { image: Tracer_users, title: "Users Section" },
     ],
   },
 ];
